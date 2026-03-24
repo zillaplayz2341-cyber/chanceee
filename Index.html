@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahi - I'm Sorry & I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --main: #ff4d4d; --bg: #080808; }
+        body { margin: 0; padding: 0; background: var(--bg); color: white; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        
+        .card { text-align: center; padding: 25px; width: 85%; border-radius: 25px; background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: fadeIn 2s ease; position: relative; z-index: 2; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--main); margin-bottom: 10px; }
+        p { font-size: 0.95rem; color: #ccc; line-height: 1.6; margin-bottom: 20px; }
+        
+        .status-tag { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--main); margin-bottom: 15px; display: block; }
+        
+        .btn { padding: 12px 30px; background: var(--main); color: white; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4); transition: 0.3s; }
+        .btn:active { transform: scale(0.9); }
+
+        .streak-counter { margin-top: 20px; font-size: 0.8rem; color: #666; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle 3s infinite; z-index: 1; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+    </style>
+</head>
+<body>
+
+    <div id="star-field"></div>
+
+    <div class="card">
+        <span class="status-tag">Sana .... janam</span>
+        <h1>I'm Sorry...</h1>
+        
+        <p id="message">
+            Sana, yaar bas ab maan jao aur maaf kar do...... <br>
+            tumhari narazgi nahi bardasht... ksmyyyy jab sy bola m naraz hun..... ❤️‍🩹 <br><br>
+            Main poori raat nahi soya tha, sirf is intezar mein ke kab tumse baat hogi.....😖🥺
+            Lekin jab subah tumse baat hui aur tumhara mood off dekha, aur wo sab suna... to mera dimaag bilkul sunn ho gaya.😶
+        </p>
+
+        <p style="font-weight: 600; color: white;">
+            Mujhe samajh hi nahi aa raha tha ke <br> main kya karoon ya kya boloon.
+        </p>
+
+        <h1>Meri Jawn please Maaf kardy....🥹😢</h1>
+
+        <button class="btn" onclick="forgive()">Forgive Me?</button>
+
+        <div class="streak-counter">  </div>
+    </div>
+
+    <script>
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = star.style.height = Math.random() * 3 + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            starField.appendChild(star);
+        }
+
+        function forgive() {
+            document.getElementById('message').innerHTML = "Bas us 'Shock' se nikalne ki koshish kar raha tha. <br> Please, gussa thook do.....I'm really sorry🙇‍♂️ I missed you!";
+            alert("Gussa khatam? I Love You!");
+        }
+    </script>
+</body>
+</html>
